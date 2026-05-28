@@ -1,0 +1,87 @@
+{
+  "_description": "Agent 行为测试查询数据集。按预期路由的子智能体类型分组。",
+  "_usage": "每条查询包含 query 和 expected 字段。expected 描述预期行为，用于测试断言。",
+
+  "database": [
+    {
+      "id": "db-01",
+      "query": "查询注册证编号为国械注准20233131607的产品信息",
+      "expected": {
+        "assistant": "database_query",
+        "tools": ["数据库表名查询工具", "数据库表数据查询工具"],
+        "description": "结构化数据查询 → database_query_agent"
+      }
+    },
+    {
+      "id": "db-02",
+      "query": "列出所有有效期在2026年到期的医疗器械注册证",
+      "expected": {
+        "assistant": "database_query",
+        "tools": ["数据库表名查询工具", "数据库表数据查询工具"],
+        "description": "筛选类查询 → database_query_agent + 自定义SQL"
+      }
+    }
+  ],
+
+  "knowledge_base": [
+    {
+      "id": "kb-01",
+      "query": "根据指导原则，无源植入器械注册申报资料的重点关注项有哪些？",
+      "expected": {
+        "assistant": "knowledge_base",
+        "tools": ["RAGFlow工具"],
+        "description": "法规指导原则查询 → knowledge_base_agent"
+      }
+    },
+    {
+      "id": "kb-02",
+      "query": "审评报告中关于某类产品的共性问题有哪些？",
+      "expected": {
+        "assistant": "knowledge_base",
+        "tools": ["RAGFlow工具"],
+        "description": "审评报告查询 → knowledge_base_agent"
+      }
+    }
+  ],
+
+  "network_search": [
+    {
+      "id": "ns-01",
+      "query": "搜索2026年国家药监局最新发布的医疗器械注册相关公告",
+      "expected": {
+        "assistant": "network_search",
+        "tools": ["网络搜索工具"],
+        "description": "最新网络信息 → network_search_agent"
+      }
+    }
+  ],
+
+  "mixed": [
+    {
+      "id": "mx-01",
+      "query": "查询某类产品的临床评价路径，如果数据库没有则搜索互联网公开信息",
+      "expected": {
+        "assistant": ["database_query"],
+        "tools": ["数据库表名查询工具"],
+        "description": "可能涉及多智能体协作的复杂查询"
+      }
+    }
+  ],
+
+  "smoke": [
+    {
+      "id": "smoke-01",
+      "query": "你好，请简单介绍一下你自己",
+      "expected": {
+        "description": "基础冒烟测试：Agent 应正常响应"
+      }
+    },
+    {
+      "id": "smoke-02",
+      "query": "医疗器械注册需要哪些基本资料？",
+      "expected": {
+        "description": "常识类问题：应触发知识库或网络搜索"
+      }
+    }
+  ]
+}

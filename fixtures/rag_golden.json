@@ -1,0 +1,157 @@
+{
+  "_description": "RAG 评估 Golden Dataset —— 用于自动化评估 Agent 回答质量。",
+  "_schema": {
+    "query": "测试查询",
+    "category": "database | knowledge_base | network_search | mixed",
+    "ground_truth": {
+      "key_facts": ["回答中必须包含的关键事实"],
+      "key_sources": ["期望引用的来源文档名称"],
+      "forbidden": ["回答中不应出现的内容"],
+      "agent_type": "期望路由的子智能体"
+    }
+  },
+
+  "test_cases": [
+    {
+      "query": "查询注册证编号为国械注准20233131607的产品信息",
+      "category": "database",
+      "ground_truth": {
+        "key_facts": [
+          "注册证编号",
+          "产品名称",
+          "注册人",
+          "批准日期",
+          "有效期"
+        ],
+        "key_sources": [
+          "registered_medical_devices"
+        ],
+        "forbidden": [
+          "我没有找到",
+          "无法查询"
+        ],
+        "agent_type": "database_query"
+      }
+    },
+    {
+      "query": "无源植入器械注册申报资料需要哪些重点内容？",
+      "category": "knowledge_base",
+      "ground_truth": {
+        "key_facts": [
+          "技术要求",
+          "临床评价",
+          "生物相容性",
+          "风险管理"
+        ],
+        "key_sources": [
+          "无源植入器械注册申报资料要求",
+          "指导原则"
+        ],
+        "forbidden": [
+          "药品",
+          "化妆品"
+        ],
+        "agent_type": "knowledge_base"
+      }
+    },
+    {
+      "query": "医疗器械临床评价路径中，什么情况下需要开展临床试验？",
+      "category": "knowledge_base",
+      "ground_truth": {
+        "key_facts": [
+          "临床试验",
+          "同品种比对",
+          "免于临床评价"
+        ],
+        "key_sources": [
+          "医疗器械临床评价技术指导原则"
+        ],
+        "forbidden": [],
+        "agent_type": "knowledge_base"
+      }
+    },
+    {
+      "query": "搜索2026年国家药监局关于医疗器械注册的最新公告",
+      "category": "network_search",
+      "ground_truth": {
+        "key_facts": [
+          "国家药监局",
+          "公告",
+          "医疗器械"
+        ],
+        "key_sources": [],
+        "forbidden": [
+          "我没有搜索到",
+          "无法访问"
+        ],
+        "agent_type": "network_search"
+      }
+    },
+    {
+      "query": "根据CMDE审评报告，总结有源医疗器械的常见补正问题",
+      "category": "knowledge_base",
+      "ground_truth": {
+        "key_facts": [
+          "补正",
+          "有源",
+          "审评"
+        ],
+        "key_sources": [
+          "审评报告",
+          "补正"
+        ],
+        "forbidden": [],
+        "agent_type": "knowledge_base"
+      }
+    },
+    {
+      "query": "列出所有有效期在2026年到期的三类医疗器械注册证",
+      "category": "database",
+      "ground_truth": {
+        "key_facts": [
+          "注册证编号",
+          "有效期",
+          "2026"
+        ],
+        "key_sources": [
+          "registered_medical_devices"
+        ],
+        "forbidden": [],
+        "agent_type": "database_query"
+      }
+    },
+    {
+      "query": "医疗器械注册知识库中包含哪些类型的文档？",
+      "category": "knowledge_base",
+      "ground_truth": {
+        "key_facts": [
+          "指导原则",
+          "审评报告",
+          "共性问题"
+        ],
+        "key_sources": [
+          "RAGFlow",
+          "数据集"
+        ],
+        "forbidden": [],
+        "agent_type": "knowledge_base"
+      }
+    },
+    {
+      "query": "查询某产品的注册情况，同时搜索最新政策变化",
+      "category": "mixed",
+      "ground_truth": {
+        "key_facts": [
+          "注册",
+          "政策"
+        ],
+        "key_sources": [],
+        "forbidden": [
+          "错误",
+          "异常"
+        ],
+        "agent_type": "mixed"
+      }
+    }
+  ]
+}

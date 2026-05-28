@@ -1,0 +1,33 @@
+[project]
+name = "medireg-agents-tests"
+version = "0.1.0"
+description = "Agent 行为测试 + RAG 质量评估"
+requires-python = ">=3.12"
+dependencies = [
+    "medireg-agents",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "pytest-xdist>=3.6",
+]
+
+[project.optional-dependencies]
+ragas = [
+    "ragas>=0.2.0",
+    "datasets>=3.0",
+]
+
+[tool.uv.sources]
+medireg-agents = { path = "../medireg-agents" }
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["../medireg-agents"]
+markers = [
+    "smoke: 快速冒烟测试",
+    "routing: 子智能体路由测试",
+    "tools: 工具调用测试",
+    "quality: 回答质量测试",
+    "rag: RAG 质量评估",
+    "slow: 耗时测试",
+]
